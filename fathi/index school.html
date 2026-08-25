@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<h1>منصة التواصل بين أولياء الأمور والأساتذة</h1>
+    <p>مرحباً بكم في الفضاء المخصص لمتابعة المسار الدراسي لأبنائنا</p>
+
+    <!-- إضافة الصورة هنا -->
+    <img src="school.jpg" alt="صورة المدرسة" class="school-image">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>استمارة تواصل - ابتدائية الشهيد مصطفى بن بوالعيد</title>
+    <style>
+        :root {
+            --primary-color: #1b5e20;
+            --accent-color: #4caf50;
+            --bg-color: #f4f7f6;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+        }
+
+        .header-official {
+            text-align: center;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        .header-official h3 { margin: 2px 0; font-size: 1.1rem; }
+        .header-official h2 { margin: 8px 0; color: var(--primary-color); font-size: 1.4rem; }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        label { font-weight: bold; }
+        input, select, textarea {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .btn-print {
+            background-color: #0277bd;
+            display: none;
+            margin-top: 15px;
+        }
+
+        .btn:hover { opacity: 0.9; }
+
+        #printResult {
+            display: none;
+            border: 1px dashed #ccc;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+            background-color: #fff;
+        }
+        .info-row { margin-bottom: 12px; font-size: 1.1rem; }
+        .info-label { font-weight: bold; color: var(--primary-color); }
+
+        /* ==========================================
+           تنسيقات الطباعة الخاصة (طباعة المعلومات فقط)
+           ========================================== */
+        @media print {
+            /* إخفاء كل العناصر في الصفحة افتراضياً */
+            body * {
+                visibility: hidden;
+            }
+
+            /* إظهار قسم النتائج للطباعة فقط ورسائله الفرعية */
+            #printResult, #printResult * {
+                visibility: visible;
+            }
+
+            /* ضبط تموضع قسم الطباعة ليملأ الورقة بأسلوب محاذٍ ونظيف */
+            #printResult {
+                display: block !important;
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                border: none !important; /* إزالة الحدود المنقطة */
+                background: transparent !important;
+            }
+
+            /* إخفاء أي أزرار أو نماذج بشكل قطعي */
+            .no-print, form, .btn, .btn-print {
+                display: none !important;
+            }
+        }
+    /* ضمان ظهور كامل نص الانشغال مهما كان طويلاً */
+#resMessage {
+    white-space: pre-wrap;       /* الحفاظ على الفواصل والأسطر التي كتبها الولي */
+    word-wrap: break-word;       /* تقسيم الكلمات الطويلة جداً لكي لا تخرج عن الإطار */
+    overflow: visible !important;/* إلغاء أي شريط سحب أو قص للنص */
+    height: auto !important;     /* تمدد الإطار تلقائياً حسب طول النص */
+}
+</style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="card">
+            
+            <div class="header-official no-print">
+                <h3>الجمهورية الجزائرية الديمقراطية الشعبية</h3>
+                <h3>وزارة التربية الوطنية</h3>
+                <h3>مديرية التربية لولاية الوادي</h3>
+                <h2>ابتدائية الشهيد مصطفى بن بوالعيد * وادي العلندة</h2>
+                <p>استمارة التواصل والتكفل بانشغالات الأولياء</p>
+            </div>
+
+            <!-- النموذج -->
+            <form id="contactForm">
+                <div>
+                    <label>اسم ولقب التلميذ(ة):</label>
+                    <input type="text" id="studentName" required placeholder="أدخل اسم التلميذ كامل">
+                </div>
+                
+                <div>
+                    <label>المستوى :</label>
+                    <select id="grade" required>
+                        <option value="">اختر المستوى...</option>
+                        <option value="التربية التحضيرية">التربية التحضيرية</option>
+                        <option value="السنة الأولى ابتدائي">السنة الأولى ابتدائي</option>
+                        <option value="السنة الثانية ابتدائي">السنة الثانية ابتدائي</option>
+                        <option value="السنة الثالثة ابتدائي">السنة الثالثة ابتدائي</option>
+                        <option value="السنة الرابعة ابتدائي">السنة الرابعة ابتدائي</option>
+                        <option value="السنة الخامسة ابتدائي">السنة الخامسة ابتدائي</option>
+                    </select>
+                </div>
+                <div>
+                    <label>الاستاد / الادارة:</label>
+                    <select id="grade" required>
+                        <option value="">اختر المعني...</option>
+                        <option value="الاستاذ فريجات بشير">فريجات بشير</option>
+                        <option value="الاستاذ طويل محمد الهادي">طويل محمد الهادي</option>
+                        <option value="الاستاذة فريجات سعيدة">فريجات سعيدة</option>
+                        <option value="الاستاذة عازب الشيخ الضاوية">عازب الشيخ الضاوية</option>
+                        <option value="الاستاذة عليان نادية ">عليان نادية</option>
+                        <option value="الاستاذة عطاالله سليمة">عطاالله سليمة</option>
+                        <option value="الاستاذة ببوخه عفيفة">ببوخة عفيفة</option>
+                        <option value="الاستاذة قعيد زينة">قعيد زينة</option>
+                        <option value="الاستاذة عطاالله نعيمة">عطاالله نعيمة</option>
+                        <option value="الاستاذ محده ابراهيم">محده ابراهيم</option>
+                        <option value="الاستاذ تامه عمارة عبد الدائم ">تامه عمارة عبد الدائم</option>
+                        <option value="الاستاذة بودوخة سليمة">بودوخة سليمة</option>
+                        <option value="الاستاذة تامه رحيمة">تامه رحيمة</option>
+                        <option value="الاستاذ منصوري ياسر">منصوري ياسر</option>
+                        <option value="الاستاذة بكاري أمينة">بكاري أمينة</option>
+                        <option value="السيدة المديرة عازب الشيخ دليلة">عازب الشيخ دليلة</option>
+                    </select>
+                </div>
+                <div>
+                    <label>اسم ولقب ولي الأمر:</label>
+                    <input type="text" id="parentName" required placeholder="اسم الولي">
+                </div>
+
+                <div>
+                    <label>رقم الهاتف:</label>
+                    <input type="tel" id="parentPhone" required placeholder="06XXXXXXXX">
+                </div>
+
+                <div>
+                    <label>نص الانشغال / الطلب:</label>
+                    <textarea id="message" rows="4" required placeholder="اكتب الاستفسار هنا..."></textarea>
+                </div>
+
+                <button type="submit" class="btn">تأكيد وتسجيل البيانات</button>
+            </form>
+
+            <!-- الوثيقة المخصصة للطباعة فقط -->
+            <div id="printResult">
+                <div style="text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 20px;">
+                    <h3 style="margin:2px 0;">الجمهورية الجزائرية الديمقراطية الشعبية</h3>
+                    <h3 style="margin:2px 0;">وزارة التربية الوطنية</h3>
+                    <h3 style="margin:2px 0;">مديرية التربية لولاية الوادي</h3>
+                    <h2 style="margin:8px 0;">ابتدائية الشهيد مصطفى بن بوالعيد * وادي العلندة</h2>
+                    <p style="margin:2px 0;"><strong>استمارة تواصل وتكفل بانشغال</strong></p>
+                </div>
+
+                <div class="info-row"><span class="info-label">اسم ولقب التلميذ(ة):</span> <span id="resStudent"></span></div>
+                <div class="info-row"><span class="info-label">المستوى الدراسي:</span> <span id="resGrade"></span></div>
+                <div class="info-row"><span class="info-label">ولي الأمر:</span> <span id="resParent"></span></div>
+                <div class="info-row"><span class="info-label">رقم الهاتف:</span> <span id="resPhone"></span></div>
+                <div class="info-row"><span class="info-label">تاريخ الإيداع:</span> <span id="resDate"></span></div>
+                
+                <div class="info-row" style="margin-top: 15px;">
+                    <span class="info-label">نص الانشغال:</span>
+                    <div class="info-row" style="margin-top: 15px;">
+    <!-- استخدام div مع تنسيق التمدد التلقائي -->
+    <div id="resMessage" style="border: 1px solid #000; padding: 12px; margin-top: 5px; width: 100%; box-sizing: border-box;"></div>
+</div>
+                
+                <br><br>
+                <div style="display: flex; justify-content: space-between; margin-top: 40px;">
+                    <div><strong>توقيع ولي الأمر:</strong></div>
+                    <div><strong>ختم وتوقيع الإدارة / الأستاذ:</strong></div>
+                </div>
+            </div>
+
+            <!-- زر الطباعة -->
+            <button id="btnPrint" class="btn btn-print" onclick="window.print()">🖨️ طباعة الاستمارة الرسمية</button>
+
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            document.getElementById('resStudent').innerText = document.getElementById('studentName').value;
+            document.getElementById('resGrade').innerText = document.getElementById('grade').value;
+            document.getElementById('resParent').innerText = document.getElementById('parentName').value;
+            document.getElementById('resPhone').innerText = document.getElementById('parentPhone').value;
+            document.getElementById('resMessage').innerText = document.getElementById('message').value;
+            
+            const today = new Date();
+            document.getElementById('resMessage').textContent = document.getElementById('message').value;;
+
+            document.getElementById('printResult').style.display = 'block';
+            document.getElementById('btnPrint').style.display = 'block';
+
+            document.getElementById('btnPrint').scrollIntoView({ behavior: 'smooth' });
+        });
+    </script>
+</body>
+</html>
+إنشاء
